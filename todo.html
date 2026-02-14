@@ -1,0 +1,147 @@
+
+    <!DOCTYPE html>
+<html>
+<head>
+    <title>Routine Planner</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(120deg, #74ebd5, #9face6);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            width: 360px;
+            text-align: center;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            animation: fadeIn 1s ease-in-out;
+        }
+
+        h1 {
+            margin-bottom: 15px;
+        }
+
+        input {
+            padding: 8px;
+            margin: 5px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+        }
+
+        button {
+            padding: 8px 15px;
+            border: none;
+            background: #6c63ff;
+            color: white;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #574fd6;
+            transform: scale(1.05);
+        }
+
+        li {
+            background: #f1f1f1;
+            margin-top: 10px;
+            padding: 10px;
+            border-radius: 8px;
+            display: flex;
+            justify-content: space-between;
+            animation: slideIn 0.5s ease;
+        }
+
+        .delete {
+            color: red;
+            cursor: pointer;
+        }
+
+        @keyframes fadeIn {
+            from {opacity: 0; transform: translateY(-20px);}
+            to {opacity: 1; transform: translateY(0);}
+        }
+
+        @keyframes slideIn {
+            from {opacity: 0; transform: translateX(-20px);}
+            to {opacity: 1; transform: translateX(0);}
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>📝 My Routine Planner</h1>
+
+    <input type="text" id="taskInput" placeholder="Enter routine work">
+    <input type="time" id="timeInput">
+    <br>
+    <button onclick="addTask()">Add Task</button>
+
+    <ul id="taskList"></ul>
+</div>
+
+<script>
+    let tasks = [];
+
+    function addTask() {
+        let text = document.getElementById("taskInput").value;
+        let time = document.getElementById("timeInput").value;
+
+        if (text === "" || time === "") {
+            alert("Please enter task and time");
+            return;
+        }
+
+        let task = { text, time };
+        tasks.push(task);
+        displayTasks();
+
+        document.getElementById("taskInput").value = "";
+        document.getElementById("timeInput").value = "";
+    }
+
+    function displayTasks() {
+        let list = document.getElementById("taskList");
+        list.innerHTML = "";
+
+        tasks.forEach((task, index) => {
+            let li = document.createElement("li");
+            li.innerHTML = `
+                ${task.text} - ⏰ ${task.time}
+                <span class="delete" onclick="deleteTask(${index})">❌</span>
+            `;
+            list.appendChild(li);
+        });
+    }
+
+    function deleteTask(index) {
+        tasks.splice(index, 1);
+        displayTasks();
+    }
+
+    // Reminder Alarm Checker
+    setInterval(() => {
+        let now = new Date();
+        let currentTime = now.toTimeString().slice(0,5);
+
+        tasks.forEach(task => {
+            if (task.time === currentTime) {
+                alert("⏰ Reminder: " + task.text);
+            }
+        });
+    }, 1000);
+</script>
+
+</body>
+</html>
+    
